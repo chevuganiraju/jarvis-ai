@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+body{
+ background:#020914;
+ color:#00d9ff;
+ font-family:Arial;
+ text-align:center;
+ padding:30px;
+}
+h1{letter-spacing:8px}
+.core{
+ width:190px;height:190px;
+ border:3px solid #00d9ff;
+ border-radius:50%;
+ margin:50px auto;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ box-shadow:0 0 30px #00d9ff;
+}
+button{
+ padding:17px 28px;
+ border:0;
+ border-radius:30px;
+ background:#00d9ff;
+ font-weight:bold;
+ margin:10px;
+}
+#status,#result{color:white;margin:25px}
+</style>
+</head>
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p>YOUR PERSONAL AI</p>
+
+<div class="core">◉</div>
+
+<h2>HELLO SIR</h2>
+<p id="status">SYSTEM READY</p>
+<p id="result">Waiting for command...</p>
+
+<button onclick="listen()">🎙️ TALK TO JARVIS</button>
+
+<script>
+function speak(text){
+ let msg=new SpeechSynthesisUtterance(text);
+ msg.lang="en-US";
+ msg.rate=0.9;
+ speechSynthesis.speak(msg);
+}
+
+function listen(){
+ const SR=window.SpeechRecognition ||
+          window.webkitSpeechRecognition;
+
+ if(!SR){
+  alert("Speech recognition not supported. Try Chrome.");
+  return;
+ }
+
+ let rec=new SR();
+ rec.lang="en-IN";
+ rec.interimResults=false;
+
+ document.getElementById("status").innerText="LISTENING...";
+
+ rec.onresult=function(e){
+  let command=e.results[0][0].transcript.toLowerCase();
+
+  document.getElementById("result").innerText=command;
+
+  if(command.includes("hello")){
+   speak("Hello sir! Jarvis is online.");
+  }
+  else if(command.includes("how are you")){
+   speak("I am fine sir. How are you?");
+  }
+  else if(command.includes("time")){
+   speak("The time is "+new Date().toLocaleTimeString());
+  }
+  else if(command.includes("google")){
+   speak("Opening Google sir.");
+   window.open("https://www.google.com","_blank");
+  }
+  else{
+   speak("Sorry sir. I did not understand.");
+  }
+
+  document.getElementById("status").innerText="SYSTEM READY";
+ };
+
+ rec.onerror=function(e){
+  document.getElementById("status").innerText="ERROR: "+e.error;
+ };
+
+ rec.onend=function(){
+  if(document.getElementById("status").innerText==="LISTENING..."){
+   document.getElementById("status").innerText="SYSTEM READY";
+  }
+ };
+
+ rec.start();
+}
+</script>
+</body>
+</html>
